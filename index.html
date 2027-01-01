@@ -3,15 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sunshine Children's Hospital</title>
+  <title>Swastika Children's Hospital</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
     body { color: #1e293b; background: #f8fafc; line-height: 1.6; }
     .emergency-bar { background: #dc2626; color: #fff; text-align: center; padding: 10px; font-weight: 600; font-size: 0.95rem; }
-    header { background: #ffffff; padding: 18px 5%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
-    .logo { font-size: 1.4rem; font-weight: 700; color: #0284c7; }
+    .emergency-bar a { color: #fff; text-decoration: underline; }
+    header { background: #ffffff; padding: 14px 5%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 6px rgba(0,0,0,0.05); flex-wrap: wrap; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { height: 48px; width: auto; border-radius: 6px; object-fit: contain; }
+    .logo { font-size: 1.35rem; font-weight: 700; color: #0284c7; }
     nav a { margin-left: 20px; text-decoration: none; color: #334155; font-weight: 500; }
     .hero { background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 100%); padding: 60px 5%; text-align: center; }
+    .badge-247 { display: inline-block; background: #dcfce7; color: #166534; padding: 6px 16px; border-radius: 50px; font-weight: 700; font-size: 0.9rem; margin-bottom: 14px; border: 1px solid #86efac; }
     .hero h1 { font-size: 2.2rem; color: #0f172a; margin-bottom: 12px; }
     .hero p { max-width: 600px; margin: 0 auto 24px; color: #475569; font-size: 1.1rem; }
     .btn { display: inline-block; background: #0284c7; color: #fff; padding: 12px 26px; border-radius: 8px; text-decoration: none; font-weight: 600; }
@@ -20,6 +24,7 @@
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
     .card { background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); border-top: 4px solid #38bdf8; }
     .card h3 { margin-bottom: 8px; color: #0369a1; }
+    .doctor-card { max-width: 480px; margin: 0 auto; text-align: center; }
     .form-box { background: #fff; max-width: 520px; margin: 0 auto; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
     .form-box label { font-weight: 500; color: #334155; }
     .form-box input, .form-box select { width: 100%; padding: 12px; margin: 6px 0 16px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
@@ -46,21 +51,25 @@
 <body>
 
   <div class="emergency-bar">
-    24/7 Pediatric Emergency & Ambulance Helpline: +91-20-1234-5678
+    24/7 Pediatric Emergency Helpline: <a href="tel:+917666037509">+91 76660 37509</a>
   </div>
 
   <header>
-    <div class="logo">Sunshine Children's Hospital</div>
+    <div class="brand">
+      <img src="logo.jpg" alt="Swastika Children's Hospital Logo" />
+      <div class="logo">Swastika Children's Hospital</div>
+    </div>
     <nav>
       <a href="#services">Departments</a>
-      <a href="#doctors">Doctors</a>
+      <a href="#doctors">Doctor</a>
       <a href="#appointment">Book Visit</a>
     </nav>
   </header>
 
   <section class="hero">
+    <div class="badge-247">Open 24/7 • Emergency &amp; Inpatient Care</div>
     <h1>Gentle, Expert Care for Every Child</h1>
-    <p>From newborn care and routine vaccinations to 24/7 pediatric emergencies, our specialists are here for your family.</p>
+    <p>From newborn care and routine vaccinations to round-the-clock pediatric emergencies, our team at Civic Center, Nalasopara West is open 24/7 for your family.</p>
     <a href="#appointment" class="btn">Book an Appointment</a>
   </section>
 
@@ -72,27 +81,21 @@
         <p>Growth checkups, fever and infection care, nutrition guidance, and childhood wellness.</p>
       </div>
       <div class="card">
-        <h3>NICU & Newborn Care</h3>
-        <p>Round-the-clock neonatal intensive care unit equipped for premature and newborn babies.</p>
+        <h3>Newborn Care</h3>
+        <p>Specialized neonatal care and 24/7 medical attention for premature and newborn babies.</p>
       </div>
       <div class="card">
         <h3>Vaccination Clinic</h3>
-        <p>Complete immunization schedules with digital reminders and painless vaccination options.</p>
+        <p>Complete immunization schedules and safe childhood vaccination guidance.</p>
       </div>
     </div>
   </section>
 
   <section id="doctors" class="section">
-    <h2>Our Pediatric Specialists</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>Dr. Ananya Sharma</h3>
-        <p><strong>MD Pediatrics</strong> • 12+ Years Experience<br>OPD: Mon–Sat, 10:00 AM – 2:00 PM</p>
-      </div>
-      <div class="card">
-        <h3>Dr. Rohan Kulkarni</h3>
-        <p><strong>DM Neonatology</strong> • 10+ Years Experience<br>OPD: Mon–Sat, 4:00 PM – 8:00 PM</p>
-      </div>
+    <h2>Our Pediatric Specialist</h2>
+    <div class="card doctor-card">
+      <h3>Dr. Sushank S. Patel</h3>
+      <p><strong>MBBS</strong> • Newborn Specialist<br>Hospital Open 24/7</p>
     </div>
   </section>
 
@@ -101,7 +104,7 @@
     <div class="form-box">
       <form id="appointmentForm">
         <input type="hidden" name="access_key" value="bd3cdac8-9079-4d50-9ccc-7dbb6aa060a1" />
-        <input type="hidden" name="subject" value="New Appointment Request - Sunshine Children's Hospital" />
+        <input type="hidden" name="subject" value="New Appointment Request - Swastika Children's Hospital" />
 
         <label for="parentName">Parent / Guardian Name</label>
         <input type="text" id="parentName" name="Parent Name" placeholder="Enter your name" required />
@@ -115,8 +118,8 @@
         <label for="dept">Department</label>
         <select id="dept" name="Department">
           <option>General Pediatrics</option>
+          <option>Newborn Consultation</option>
           <option>Vaccination Clinic</option>
-          <option>Newborn / NICU Consultation</option>
         </select>
 
         <button type="submit" id="submitBtn">Confirm Request</button>
@@ -126,7 +129,7 @@
   </section>
 
   <footer>
-    <p>Sunshine Children's Hospital • Open 24 Hours • 123 Wellness Road, Pune</p>
+    <p>Swastika Children's Hospital • Open 24/7 • Civic Center, Nalasopara West • Helpline: +91 76660 37509</p>
   </footer>
 
   <a href="https://wa.me." class="whatsapp-float" target="_blank" rel="noopener">
