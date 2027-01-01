@@ -84,71 +84,36 @@
   <section id="appointment" class="section">
     <h2>Request an Appointment</h2>
     <div class="form-box">
-      <form id="appointmentForm">
-        <input type="hidden" name="access_key" value="bd3cdac8-9079-4d50-9ccc-7dbb6aa060a1" />
-        <input type="hidden" name="subject" value="New Appointment Request - Sunshine Children's Hospital" />
+  <form action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="bd3cdac8-9079-4d50-9ccc-7dbb6aa060a1" />
+    <input type="hidden" name="subject" value="New Appointment Request - Sunshine Children's Hospital" />
 
-        <label for="parentName">Parent / Guardian Name</label>
-        <input type="text" id="parentName" name="Parent Name" placeholder="Enter your name" required />
+    <label for="parentName">Parent / Guardian Name</label>
+    <input type="text" id="parentName" name="Parent Name" placeholder="Enter your name" required />
 
-        <label for="phone">Phone Number</label>
-        <input type="tel" id="phone" name="Phone Number" placeholder="+91 98765 43210" required />
+    <label for="phone">Phone Number</label>
+    <input type="tel" id="phone" name="Phone Number" placeholder="+91 98765 43210" required />
 
-        <label for="preferredDate">Preferred Date</label>
-        <input type="date" id="preferredDate" name="Preferred Date" required />
+    <label for="preferredDate">Preferred Date</label>
+    <input type="date" id="preferredDate" name="Preferred Date" required />
 
-        <label for="dept">Department</label>
-        <select id="dept" name="Department">
-          <option>General Pediatrics</option>
-          <option>Vaccination Clinic</option>
-          <option>Newborn / NICU Consultation</option>
-        </select>
+    <label for="dept">Department</label>
+    <select id="dept" name="Department">
+      <option>General Pediatrics</option>
+      <option>Vaccination Clinic</option>
+      <option>Newborn / NICU Consultation</option>
+    </select>
 
-        <button type="submit" id="submitBtn">Confirm Request</button>
-        <p id="formStatus" style="margin-top: 14px; font-weight: 600; text-align: center;"></p>
-      </form>
-    </div>
+    <button type="submit">Confirm Request</button>
+  </form>
+</div>
   </section>
 
   <footer>
     <p>Sunshine Children's Hospital • Open 24 Hours • 123 Wellness Road, Pune</p>
   </footer>
 
-  <script>
-    const form = document.getElementById('appointmentForm');
-    const statusText = document.getElementById('formStatus');
-    const submitBtn = document.getElementById('submitBtn');
-
-    form.addEventListener('submit', async function (e) {
-      e.preventDefault();
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Sending...';
-
-      const formData = new FormData(form);
-      try {
-        const response = await fetch("https://api.web3forms.com/submit",  {
-          method: 'POST',
-          body: formData
-        });
-        const result = await response.json();
-
-        if (result.success) {
-          statusText.style.color = '#15803d';
-          statusText.textContent = 'Thank you! Your appointment request has been received. Our reception will call you shortly.';
-          form.reset();
-        } else {
-          statusText.style.color = '#dc2626';
-          statusText.textContent = result.message || 'Submission failed. Check your Web3Forms domain settings.';
-        }
-      } catch (err) {
-        statusText.style.color = '#dc2626';
-        statusText.textContent = 'Network error: ' + err.message;
-      }
-
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Confirm Request';
-    });
-  </script>
+ 
 
 </body>
 </html>
