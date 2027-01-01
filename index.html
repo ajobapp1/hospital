@@ -69,6 +69,37 @@
 .header-doctor span b {
   color: #0f172a;
 }
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+    gap: 14px;
+  }
+  .brand {
+    justify-content: center;
+  }
+  .header-doctor {
+    width: 100%;
+    max-width: 340px;
+  }
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+  }
+  nav a {
+    margin-left: 0;
+  }
+  .hero h1 {
+    font-size: 1.75rem;
+  }
+  .whatsapp-float {
+    bottom: 16px;
+    right: 16px;
+    padding: 10px 16px;
+    font-size: 0.9rem;
+  }
+}
 
 
   </style>
