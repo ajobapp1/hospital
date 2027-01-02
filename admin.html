@@ -59,13 +59,13 @@
         <div>
           <h2>Patient Appointments</h2>
           <p style="font-size: 0.85rem; color: #64748b;">Swastika Children's Hospital • Live Bookings</p>
-        </div>
-        <div style="display: flex; gap: 10px;">
-          <button onclick="loadAppointments()" class="btn btn-outline">        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
           <button onclick="exportCSV()" class="btn btn-outline">Export CSV</button>
           <button onclick="loadAppointments()" class="btn btn-outline">Refresh</button>
           <button onclick="logout()" class="btn">Log Out</button>
         </div>
+          
 Refresh</button>
           <button onclick="logout()" class="btn">Log Out</button>
         </div>
@@ -132,6 +132,7 @@ Refresh</button>
       await supabaseClient.auth.signOut();
       location.reload();
     }
+    let currentAppointments = [];
 
     async function loadAppointments() {
       const tbody = document.getElementById('appointmentsTable');
@@ -146,38 +147,31 @@ Refresh</button>
         return;
       }
 
-      if (!data || data.length === 0) {
+      currentAppointments = data || [];
+
+      if (currentAppointments.length === 0) {
         tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#64748b;">No appointments yet.</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = data.map(row => {
-        const cleanPhone = row.phone.replace(/\D/g, '');
-        const waPhone = cleanPhone.length === 10 ? '91' + cleanPhone : cleanPhone;
-        const waMsg = encodeURIComponent(`Hello ${row.parent_name}, your appointment at Swastika Children's Hospital (${row.department}) for ${row.preferred_date} is confirmed.`);
-
-        return `
-          <tr>
-            <td><strong>${row.preferred_date}</strong></td>
-            <td>${row.parent_name}</td>
-            <td>
-              <a href="tel:${row.phone}" style="color:#0284c7; text-decoration:none;">${row.phone}</a>
-              
-            </td>
-            <td>${row.department}</td>
-            <td>
-              <span class="badge ${row.status === 'Completed' ? 'badge-done' : 'badge-pending'}">
-                ${row.status}
-              </span>
-            </td>
-            <td>
-              ${row.status === 'Pending'
-                ? `<button class="btn btn-done" onclick="markDone(${row.id})">Mark Done</button>`
-                : '✓ Done'}
-            </td>
-          </tr>
-        `;
-      }).join('');
+      tbody.innerHTML = currentAppointments.map(row => `
+        <tr>
+          <td><strong>${row.preferred_date}</strong></td>
+          <td>${row.parent_name}</td>
+          <td><a href="tel:${row.phone}" style="color:#0284c7; text-decoration:none;">${row.phone}</a></td>
+          <td>${row.department}</td>
+          <td>
+            <span class="badge ${row.status === 'Completed' ? 'badge-done' : 'badge-pending'}">
+              ${row.status}
+            </span>
+          </td>
+          <td>
+            ${row.status === 'Pending'
+              ? `<button class="btn btn-done" onclick="markDone(${row.id})">Mark Done</button>`
+              : '✓ Done'}
+          </td>
+        </tr>
+      `).join('');
     }
 
     async function markDone(id) {
@@ -186,6 +180,33 @@ Refresh</button>
         .update({ status: 'Completed' })
         .eq('id', id);
       loadAppointments();
+    }
+
+    function exportCSV() {
+      if (currentAppointments.length === 0) {
+        alert('No appointments available to export.');
+        return;
+      }
+
+      const headers = ['Preferred Date', 'Parent Name', 'Phone Number', 'Department', 'Status'];
+      const rows = currentAppointments.map(row => [
+        `"${row.preferred_date}"`,
+        `"${(row.parent_name || '').replace(/"/g, '""')}"`,
+        `"\t${row.phone}"`,
+        `"${row.department}"`,
+        `"${row.status}"`
+      ].join(','));
+
+      const csvContent = [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+
+      const link = document.createElement('a');
+      const today = new Date().toISOString().split('T')[0];
+      link.href = url;
+      link.download = `hospital-appointments-${today}.csv`;
+      link.click();
+      URL.revokeObjectURL(url);
     }
 
     checkUser();
