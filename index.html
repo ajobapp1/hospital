@@ -272,8 +272,7 @@
     <h2>Request an Appointment</h2>
     <div class="form-box">
       <form id="appointmentForm">
-        <input type="hidden" name="access_key" value="bd3cdac8-9079-4d50-9ccc-7dbb6aa060a1" />
-        <input type="hidden" name="subject" value="New Appointment Request - Swastika Children's Hospital" />
+
 
         <label for="parentName">Parent / Guardian Name</label>
         <input type="text" id="parentName" name="Parent Name" placeholder="Enter your name" required />
@@ -331,8 +330,12 @@
   <a href="https://wa.me/917666037509" class="whatsapp-float" target="_blank" rel="noopener">
     Chat on WhatsApp
   </a>
-
+  <script src="https://jsdelivr.net"></script>
   <script>
+    const SUPABASE_URL = 'https://supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_HzpT0s6MGm8QYgtrR3DYQQ_jEiTbQGR';
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
     const form = document.getElementById('appointmentForm');
     const statusText = document.getElementById('formStatus');
     const submitBtn = document.getElementById('submitBtn');
@@ -340,33 +343,33 @@
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Sending...';
+      submitBtn.textContent = 'Saving...';
 
-      const formData = new FormData(form);
-      try {
-        const response = await fetch("https://api.web3forms.com/submit", {
-          method: 'POST',
-          body: formData
-        });
-        const result = await response.json();
+      const booking = {
+        parent_name: document.getElementById('parentName').value,
+        phone: document.getElementById('phone').value,
+        preferred_date: document.getElementById('preferredDate').value,
+        department: document.getElementById('dept').value
+      };
 
-        if (result.success) {
-          statusText.style.color = '#15803d';
-          statusText.textContent = 'Thank you! Your appointment request has been received. Our reception will call you shortly.';
-          form.reset();
-        } else {
-          statusText.style.color = '#dc2626';
-          statusText.textContent = result.message || 'Submission failed. Check your Web3Forms domain settings.';
-        }
-      } catch (err) {
+      const { error } = await supabaseClient
+        .from('appointments')
+        .insert([booking]);
+
+      if (error) {
         statusText.style.color = '#dc2626';
-        statusText.textContent = 'Network error: ' + err.message;
+        statusText.textContent = 'Error: ' + error.message;
+      } else {
+        statusText.style.color = '#15803d';
+        statusText.textContent = 'Thank you! Your appointment request has been received. Our reception will call you shortly.';
+        form.reset();
       }
 
       submitBtn.disabled = false;
       submitBtn.textContent = 'Confirm Request';
     });
   </script>
+
 
 </body>
 </html>
