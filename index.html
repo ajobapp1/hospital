@@ -330,45 +330,49 @@
   <a href="https://wa.me/917666037509" class="whatsapp-float" target="_blank" rel="noopener">
     Chat on WhatsApp
   </a>
-  <script src="https://jsdelivr.net"></script>
-  <script src="https://jsdelivr.net"></script>
+    <script src="https://jsdelivr.net"></script>
   <script>
-    const SUPABASE_URL = 'https://supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_HzpT0s6MGm8QYgtrR3DYQQ_jEiTbQGR';
-    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const sdk = document.createElement('script');
+    sdk.src = 'https://' + 'cdn.jsdelivr.net' + '/npm/@supabase/supabase-js@2';
+    sdk.onload = function () {
+      const SUPABASE_URL = 'https://' + 'rmlzekvmvizqxzqecasp' + '.supabase.co';
+      const SUPABASE_KEY = 'sb_publishable_HzpT0s6MGm8QYgtrR3DYQQ_jEiTbQGR';
+      const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    const form = document.getElementById('appointmentForm');
-    const statusText = document.getElementById('formStatus');
-    const submitBtn = document.getElementById('submitBtn');
+      const form = document.getElementById('appointmentForm');
+      const statusText = document.getElementById('formStatus');
+      const submitBtn = document.getElementById('submitBtn');
 
-    form.addEventListener('submit', async function (e) {
-      e.preventDefault();
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Saving...';
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Saving...';
 
-      const booking = {
-        parent_name: document.getElementById('parentName').value,
-        phone: document.getElementById('phone').value,
-        preferred_date: document.getElementById('preferredDate').value,
-        department: document.getElementById('dept').value
-      };
+        const booking = {
+          parent_name: document.getElementById('parentName').value,
+          phone: document.getElementById('phone').value,
+          preferred_date: document.getElementById('preferredDate').value,
+          department: document.getElementById('dept').value
+        };
 
-      const { error } = await supabaseClient
-        .from('appointments')
-        .insert([booking]);
+        const { error } = await supabaseClient
+          .from('appointments')
+          .insert([booking]);
 
-      if (error) {
-        statusText.style.color = '#dc2626';
-        statusText.textContent = 'Error: ' + error.message;
-      } else {
-        statusText.style.color = '#15803d';
-        statusText.textContent = 'Thank you! Your appointment request has been received. Our reception will call you shortly.';
-        form.reset();
-      }
+        if (error) {
+          statusText.style.color = '#dc2626';
+          statusText.textContent = 'Error: ' + error.message;
+        } else {
+          statusText.style.color = '#15803d';
+          statusText.textContent = 'Thank you! Your appointment request has been received. Our reception will call you shortly.';
+          form.reset();
+        }
 
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Confirm Request';
-    });
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Confirm Request';
+      });
+    };
+    document.body.appendChild(sdk);
   </script>
 
 
