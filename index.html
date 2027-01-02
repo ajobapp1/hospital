@@ -331,49 +331,62 @@
     Chat on WhatsApp
   </a>
     <script src="https://jsdelivr.net"></script>
-  <script>
-    const sdk = document.createElement('script');
-    sdk.src = 'https://' + 'cdn.jsdelivr.net' + '/npm/@supabase/supabase-js@2';
-    sdk.onload = function () {
-      const SUPABASE_URL = 'https://' + 'rmlzekvmvizqxzqecasp' + '.supabase.co';
-      const SUPABASE_KEY = 'sb_publishable_HzpT0s6MGm8QYgtrR3DYQQ_jEiTbQGR';
-      const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+   <script>
+    const SUPABASE_KEY = 'sb_publishable_HzpT0s6MGm8QYgtrR3DYQQ_jEiTbQGR';
+    const API_URL = [
+      'https:/',
+      'rmlzekvmvizqxzqecasp' + '.supabase' + '.co',
+      'rest',
+      'v1',
+      'appointments'
+    ].join('/');
 
-      const form = document.getElementById('appointmentForm');
-      const statusText = document.getElementById('formStatus');
-      const submitBtn = document.getElementById('submitBtn');
+    const form = document.getElementById('appointmentForm');
+    const statusText = document.getElementById('formStatus');
+    const submitBtn = document.getElementById('submitBtn');
 
-      form.addEventListener('submit', async function (e) {
-        e.preventDefault();
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Saving...';
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Saving...';
 
-        const booking = {
-          parent_name: document.getElementById('parentName').value,
-          phone: document.getElementById('phone').value,
-          preferred_date: document.getElementById('preferredDate').value,
-          department: document.getElementById('dept').value
-        };
+      const booking = {
+        parent_name: document.getElementById('parentName').value,
+        phone: document.getElementById('phone').value,
+        preferred_date: document.getElementById('preferredDate').value,
+        department: document.getElementById('dept').value
+      };
 
-        const { error } = await supabaseClient
-          .from('appointments')
-          .insert([booking]);
+      try {
+        const response = await fetch(API_URL, {
+          method: 'POST',
+          headers: {
+            'apikey': SUPABASE_KEY,
+            'Content-Type': 'application/json',
+            'Prefer': 'return=minimal'
+          },
+          body: JSON.stringify(booking)
+        });
 
-        if (error) {
-          statusText.style.color = '#dc2626';
-          statusText.textContent = 'Error: ' + error.message;
-        } else {
+        if (response.ok) {
           statusText.style.color = '#15803d';
           statusText.textContent = 'Thank you! Your appointment request has been received. Our reception will call you shortly.';
           form.reset();
+        } else {
+          const errData = await response.json();
+          statusText.style.color = '#dc2626';
+          statusText.textContent = 'Database Error: ' + (errData.message || response.status);
         }
+      } catch (err) {
+        statusText.style.color = '#dc2626';
+        statusText.textContent = 'Network Error: ' + err.message;
+      }
 
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Confirm Request';
-      });
-    };
-    document.body.appendChild(sdk);
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Confirm Request';
+    });
   </script>
+
 
 
 </body>
