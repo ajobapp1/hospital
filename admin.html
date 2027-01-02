@@ -86,9 +86,9 @@
     </div>
   </div>
 
-  <script src="https://jsdelivr.net"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-    const SUPABASE_URL = 'https://supabase.co';
+    const SUPABASE_URL = 'https://rmlzekvmvizqxzqecasp.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_HzpT0s6MGm8QYgtrR3DYQQ_jEiTbQGR';
     const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -157,7 +157,7 @@
             <td>${row.parent_name}</td>
             <td>
               <a href="tel:${row.phone}" style="color:#0284c7; text-decoration:none;">${row.phone}</a>
-              <a href="https://wa.me{waPhone}?text=${waMsg}" target="_blank" rel="noopener" class="wa-link">WhatsApp</a>
+              
             </td>
             <td>${row.department}</td>
             <td>
